@@ -2,27 +2,33 @@
 
 Created by Marc Nelson.
 
-## Latest package: revision 43
+## Latest package: revision 44
 
-[Download the revision 43 source package](fm1-fm8k-standalone-v43.zip).
+[Download the revision 44 source package](fm1-fm8k-standalone-v44.zip).
 Open the file and select **Download raw file** to save the ZIP.
 
 This ZIP contains the firmware sources and the unchanged FM1 SDK. It is
 **not a compiled installable firmware image**. Extract it into a fresh folder
 and build on Windows before installing.
 
-### Revision 43 change
+### Revision 44 change
 
-ARP K2 RATE adds **1/6** and **1/64** for both parts, alongside the existing
-1/4, 1/8, 1/16 and 1/32 choices. Existing rate IDs and native SDK scheduling
-are unchanged. The new rates support MODE, OCTAVES, GATE, SWING and HOLD,
-internal tempo and incoming MIDI clock. With 24-PPQN MIDI clock, 1/64 uses
-alternating two/one-pulse spacing to retain its average speed.
+OSCILLATOR 1 adds **FEEDBACK** after NOISE. K2 **FB AMOUNT** and K3
+**HARMONICS** reuse the existing two controls; K4 remains BALANCE.
+This is a JP-8000-inspired approximation, not Roland's proprietary algorithm
+or a claim of identical sound. Start from INIT SAW 65–100, choose FEEDBACK,
+and try feedback amount 40–80. Existing POLY/MONO/LEGATO selection remains
+available for solo leads or chords. Existing waveforms and presets are unchanged.
 
-Complete setup saves using either new rate use version 6 within the existing
-memory header; older setups remain readable. No Flash partition changes.
-Older firmware cannot load a version-6 setup, so keep backups for rollback.
-Sound-only loading does not replace arp settings. See FM8K.md in the package.
+Feedback uses bounded integer voice-local processing and the existing stereo
+voice path. Its extra harmonic and feedback are softened at high pitches to
+reduce aliasing; it is not alias-free. Target CPU timing still needs hardware testing.
+
+Feedback sounds and setups use version 7 within the existing memory header.
+Older versions 1–6 remain readable; no header size or Flash partition changes.
+The 1/6 and 1/64 arp rates remain supported and survive Feedback setup saving.
+Older firmware cannot load Feedback records, so keep backups for rollback.
+Use the existing 16 MEMORY slots to save edited sounds. See FM8K.md in the package.
 
 ### Instrument
 
@@ -50,22 +56,23 @@ controls, operation and installation details.
 
 ## Verification and remaining checks
 
-Revision 43 passed 8,685 host checks, including both new rates at
-30/120/300 BPM, MIDI-clock timing, transport, every direction and gate,
-HOLD, queue recovery and real setup save/reboot/import checks. Both new
-rate displays were inspected. All 66 SDK files remain byte-identical to
-revision 42. Windows firmware fit and physical FM1 checks for this revision
-still require confirmation. Green PLAY/red STOP remains pending verified
-second-colour wiring.
+Revision 44 passed **8,913 host checks**, including feedback controls, tuning,
+high/low-note bounds, release, stereo balance, setup save/reboot, sound loading
+on B, export/import and legacy schema validation. All 64 factory presets
+matched revision 43 audio fingerprints exactly on both parts across three notes.
+The Feedback page was visually inspected. All 66 SDK files remain byte-identical
+to revision 43, and all 65 protected manifest hashes passed.
+Windows firmware fit and physical FM1 checks for this revision still require
+confirmation. Green PLAY/red STOP remains pending verified second-colour wiring.
 
 ## Package integrity
 
-File: `fm1-fm8k-standalone-v43.zip`
+File: `fm1-fm8k-standalone-v44.zip`
 
 SHA-256:
 
 ```text
-5f7c4334592b0ea250bf1618387b9605f4f48c48cb5483f9f492afb907368d56
+34f0955deeefc0d44a803f86d1fd5bac5fbf794850b06d3d3ed99f795a49d1d5
 ```
 
 ## Licensing and credits
