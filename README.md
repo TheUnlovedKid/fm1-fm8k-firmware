@@ -64,6 +64,29 @@ passes all firmware-size, SRAM, Bluetooth and USB safety checks. Do not
 bypass these checks. See FM8K.md and README.md inside the package for
 controls, operation and installation details.
 
+## Browser installer (one-page install)
+
+The source kit can produce a single web page containing the FM-8K firmware, the
+original M-VAVE V15 recovery firmware and a sound preview. Opened in Chrome or
+Edge on a computer, it installs through the browser's MIDI connection to the FM1, with no other software. It is made on
+Windows after the firmware compiles, from a fresh extraction of revision 46:
+
+```powershell
+$env:FM1_PI32_TOOLCHAIN = 'C:\JL\pi32'
+$env:FM1_SOURCE_URL = 'https://github.com/TheUnlovedKid/fm1-fm8k-firmware/raw/v46/fm1-fm8k-standalone-v46.zip'
+.\build.bat --package
+```
+
+The first run downloads the WASI SDK 27 compiler (about 518 MB) for the sound
+preview. When every firmware-size, SRAM, Bluetooth and USB check passes, the
+installer is `build\official-web\FM1-Official-Open-Source.html`, with its
+checksum in `SHA256SUMS.txt` beside it. The page labels the firmware with the
+kit's internal version, V14; that is revision 46.
+
+No installer page is published yet: it will be added to the
+[v46 release](https://github.com/TheUnlovedKid/fm1-fm8k-firmware/releases/tag/v46)
+only after a Windows build passes and the result is tested on an FM1.
+
 ## Verification and remaining checks
 
 All **9,555 host checks passed**, including all 100 presets on both parts,
