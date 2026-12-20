@@ -8,8 +8,8 @@ Created by Marc Nelson.
 Open the file and select **Download raw file** to save the ZIP.
 
 This ZIP contains the firmware sources and the unchanged FM1 SDK. It is
-**not a compiled installable firmware image**. Extract it into a fresh folder
-and build on Windows before installing.
+not itself an installable firmware image; to install without building, use the
+[browser installer](https://theunlovedkid.github.io/fm1-fm8k-firmware/) described below.
 
 ### Revision 46: preset-specific arp recall, based on revision 42
 
@@ -83,9 +83,26 @@ installer is `build\official-web\FM1-Official-Open-Source.html`, with its
 checksum in `SHA256SUMS.txt` beside it. The page labels the firmware with the
 kit's internal version, V14; that is revision 46.
 
-No installer page is published yet: it will be added to the
-[v46 release](https://github.com/TheUnlovedKid/fm1-fm8k-firmware/releases/tag/v46)
-only after a Windows build passes and the result is tested on an FM1.
+### Open the installer
+
+**[Open the FM-8K revision 46 installer](https://theunlovedkid.github.io/fm1-fm8k-firmware/)**
+in Chrome or Edge on a computer, then use **Connect device** and the
+**Device update** tab. The same page can restore the original M-VAVE V15 firmware.
+
+This installer was built on Windows from the revision 46 source and passed the
+build's firmware-size and safety checks. **It has not yet been confirmed on an
+FM1.** Back up projects, samples and DX7 banks first, and install at your own risk.
+The page is the standard FM1 workbench, so its preview and labels describe the
+original FM1 rather than FM-8K, and it shows the firmware as V14.
+
+Installer SHA-256 ([docs/SHA256SUMS.txt](docs/SHA256SUMS.txt)):
+
+```text
+4d5f18e0e5f166a994fec9622b61b10a523c1b5ca49bae645c657fa0be1465a5
+```
+
+Firmware inside it: 471,604 bytes, SHA-256
+`e771fbef822ccebf929c1b106d59ef945a45023fc6e7460d1d19f34b7f1d9a88`.
 
 ## Verification and remaining checks
 
