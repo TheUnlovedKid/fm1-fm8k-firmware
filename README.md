@@ -2,29 +2,29 @@
 
 Created by Marc Nelson.
 
-## Current package: revision 42
+## Current package: revision 45
 
-[Download the revision 42 source package](fm1-fm8k-standalone-v42.zip).
+[Download the revision 45 source package](fm1-fm8k-standalone-v45.zip).
 Open the file and select **Download raw file** to save the ZIP.
 
 This ZIP contains the firmware sources and the unchanged FM1 SDK. It is
 **not a compiled installable firmware image**. Extract it into a fresh folder
 and build on Windows before installing.
 
-### Restored to revision 42
+### Revision 45: faster numerical knobs, based on revision 42
 
-Revision 42 is the current recommended package, restored at Marc Nelson's
-request. It retains the single-row controls and the startup description
-**90's Virtual Analog Synth**. It does not include the additional arp rates
-1/6 and 1/64 from revision 43 or the Feedback oscillator from revision 44.
+Numerical K1–K4 edits and SELECT tempo now advance by two units per detent
+in both directions, with existing limits. Presets, tracks, pages, memory slots,
+MIDI channels and named choices remain single-step so every option is accessible.
+Arp rate/octave/gate choices, sequence length, CLICK and COUNT IN keep their steps.
 
-Revision 43 and 44 ZIPs remain in the repository as historical archives,
-not the current recommended firmware. The revision 42 source ZIP is unchanged.
+This uses revision 42, not revision 43 or 44. The rejected 1/6 and 1/64 arp
+rates and Feedback oscillator are **not included**. Original revision 42 and
+later historical packages remain available. The saved-data format is unchanged.
 
-**Rollback safety:** back up the FM1 before installing. Revision 42 cannot
-load version-6 or version-7 records saved by later revisions. Restore your
-revision-42-compatible backups rather than overwriting later saved sounds
-or setups. Installing this package does not itself convert those records.
+**Backup safety:** revision 45 uses the revision-42 save format and cannot load
+version-6 or version-7 records from revisions 43/44. Keep those backups and use
+compatible revision-42 backups. Installation does not convert those records.
 
 ### Instrument
 
@@ -52,19 +52,21 @@ controls, operation and installation details.
 
 ## Verification and remaining checks
 
-The original revision 42 archive has been checked for integrity. Its original
-host suite was rerun for this rollback: all **8,595 checks passed**. Windows firmware fit and physical
-FM1 checks still require confirmation. Green PLAY/red STOP remains pending
+The existing host regression suite passed, together with **96 new production
+raw-detent checks** covering every sound parameter in both directions, endpoints,
+tempo, mixer, optional effects and sequencer edits. In total, **8,691 checks passed**.
+The 66 SDK files are byte-identical to revision 42. Windows fit, target timing,
+and physical FM1 checks remain unconfirmed. Green PLAY/red STOP still requires
 verified second-colour wiring.
 
 ## Package integrity
 
-File: `fm1-fm8k-standalone-v42.zip`
+File: `fm1-fm8k-standalone-v45.zip`
 
 SHA-256:
 
 ```text
-f623a883d45fbc96d3cdaf22a223981510a42762c1846a0ceb81e29f867dd197
+481018ec9ca9156652a926f335d28687d5fcfeafe338a65aa1446ccd48d7abd7
 ```
 
 ## Licensing and credits
