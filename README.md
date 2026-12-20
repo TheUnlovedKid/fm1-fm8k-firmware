@@ -2,16 +2,30 @@
 
 Created by Marc Nelson.
 
-## Current package: revision 45
+## Current package: revision 46
 
-[Download the revision 45 source package](fm1-fm8k-standalone-v45.zip).
+[Download the revision 46 source package](fm1-fm8k-standalone-v46.zip).
 Open the file and select **Download raw file** to save the ZIP.
 
 This ZIP contains the firmware sources and the unchanged FM1 SDK. It is
 **not a compiled installable firmware image**. Extract it into a fresh folder
 and build on Windows before installing.
 
-### Revision 45: faster numerical knobs, based on revision 42
+### Revision 46: preset-specific arp recall, based on revision 42
+
+Factory presets 1–64 and INIT choices 65–100 now switch the addressed part’s arp
+OFF instead of inheriting the outgoing sound’s state. This also applies to MIDI
+Program Change; the other part is unchanged. Individual SAVE SOUND slots include
+arp enable and settings. LOAD SOUND restores them, including explicit OFF;
+a sound loaded from a setup uses the source part’s saved arp state. Older
+individual sounds without arp metadata default to OFF.
+
+New individual sound saves use version 8 in the existing fixed-size header and
+project sectors. Older firmware cannot read these new sound saves; keep compatible
+backups before downgrading. Complete setup saves remain version 5, and old sounds
+and setups remain readable. No Flash partition or SDK changes.
+
+### Revision 45 retained: faster numerical knobs
 
 Numerical K1–K4 edits and SELECT tempo now advance by two units per detent
 in both directions, with existing limits. Presets, tracks, pages, memory slots,
@@ -20,9 +34,9 @@ Arp rate/octave/gate choices, sequence length, CLICK and COUNT IN keep their ste
 
 This uses revision 42, not revision 43 or 44. The rejected 1/6 and 1/64 arp
 rates and Feedback oscillator are **not included**. Original revision 42 and
-later historical packages remain available. The saved-data format is unchanged.
+later historical packages remain available. The revision-45 knob behaviour is retained; the new individual-sound metadata is described above.
 
-**Backup safety:** revision 45 uses the revision-42 save format and cannot load
+**Backup safety:** revision 46 keeps the revision-42 setup format and cannot load
 version-6 or version-7 records from revisions 43/44. Keep those backups and use
 compatible revision-42 backups. Installation does not convert those records.
 
@@ -52,21 +66,23 @@ controls, operation and installation details.
 
 ## Verification and remaining checks
 
-The existing host regression suite passed, together with **96 new production
-raw-detent checks** covering every sound parameter in both directions, endpoints,
-tempo, mixer, optional effects and sequencer edits. In total, **8,691 checks passed**.
-The 66 SDK files are byte-identical to revision 42. Windows fit, target timing,
-and physical FM1 checks remain unconfirmed. Green PLAY/red STOP still requires
-verified second-colour wiring.
+All **9,555 host checks passed**, including all 100 presets on both parts,
+MIDI preset changes, enabled/disabled saved sounds, power-cycle recall, source
+arp recall from setups, legacy sound loading and corrupt-data rejection.
+The existing two-step numerical knob checks and sound, stereo, effect,
+lighting, interrupted-save and runtime-retention checks also passed.
+The 66 SDK files remain unchanged, with all 65 manifest hashes verified.
+Windows fit, target timing and physical FM1 checks remain unconfirmed.
+Green PLAY/red STOP still requires verified second-colour wiring.
 
 ## Package integrity
 
-File: `fm1-fm8k-standalone-v45.zip`
+File: `fm1-fm8k-standalone-v46.zip`
 
 SHA-256:
 
 ```text
-481018ec9ca9156652a926f335d28687d5fcfeafe338a65aa1446ccd48d7abd7
+10f42a1786a2b1de17fd8c30378630d9ee2b5dcebacd79eb7199ad337931eae6
 ```
 
 ## Licensing and credits
