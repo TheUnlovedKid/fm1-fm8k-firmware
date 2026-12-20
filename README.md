@@ -2,20 +2,27 @@
 
 Created by Marc Nelson.
 
-## Latest package: revision 42
+## Latest package: revision 43
 
-[Download the revision 42 source package](fm1-fm8k-standalone-v42.zip).
+[Download the revision 43 source package](fm1-fm8k-standalone-v43.zip).
 Open the file and select **Download raw file** to save the ZIP.
 
 This ZIP contains the firmware sources and the unchanged FM1 SDK. It is
 **not a compiled installable firmware image**. Extract it into a fresh folder
 and build on Windows before installing.
 
-### Revision 42 change
+### Revision 43 change
 
-The animated startup description reads **90's Virtual Analog Synth**,
-replacing TWO PARTS. FM-8K, Super Saw Synth, the creator credit and the
-remaining interface and sound settings are unchanged.
+ARP K2 RATE adds **1/6** and **1/64** for both parts, alongside the existing
+1/4, 1/8, 1/16 and 1/32 choices. Existing rate IDs and native SDK scheduling
+are unchanged. The new rates support MODE, OCTAVES, GATE, SWING and HOLD,
+internal tempo and incoming MIDI clock. With 24-PPQN MIDI clock, 1/64 uses
+alternating two/one-pulse spacing to retain its average speed.
+
+Complete setup saves using either new rate use version 6 within the existing
+memory header; older setups remain readable. No Flash partition changes.
+Older firmware cannot load a version-6 setup, so keep backups for rollback.
+Sound-only loading does not replace arp settings. See FM8K.md in the package.
 
 ### Instrument
 
@@ -25,6 +32,7 @@ remaining interface and sound settings are unchanged.
 - Stereo voices and effects; optional reverb, phaser and flanger.
 - Four on-screen knobs in one horizontal row.
 - Separate sound and setup saving through the existing 16 MEMORY slots.
+- Animated startup description: **90's Virtual Analog Synth**.
 
 ## Windows build
 
@@ -42,19 +50,22 @@ controls, operation and installation details.
 
 ## Verification and remaining checks
 
-Revision 42 passed 8,595 host checks. Three startup-animation frames were
-inspected; all 66 SDK files are unchanged from revision 41. Windows firmware
-fit and physical FM1 checks for this revision still require confirmation.
-Green PLAY/red STOP remains pending verified second-colour wiring.
+Revision 43 passed 8,685 host checks, including both new rates at
+30/120/300 BPM, MIDI-clock timing, transport, every direction and gate,
+HOLD, queue recovery and real setup save/reboot/import checks. Both new
+rate displays were inspected. All 66 SDK files remain byte-identical to
+revision 42. Windows firmware fit and physical FM1 checks for this revision
+still require confirmation. Green PLAY/red STOP remains pending verified
+second-colour wiring.
 
 ## Package integrity
 
-File: `fm1-fm8k-standalone-v42.zip`
+File: `fm1-fm8k-standalone-v43.zip`
 
 SHA-256:
 
 ```text
-f623a883d45fbc96d3cdaf22a223981510a42762c1846a0ceb81e29f867dd197
+5f7c4334592b0ea250bf1618387b9605f4f48c48cb5483f9f492afb907368d56
 ```
 
 ## Licensing and credits
