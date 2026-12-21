@@ -2,16 +2,25 @@
 
 Created by Marc Nelson.
 
-## Current package: revision 46
+## Current package: revision 47
 
-[Download the revision 46 source package](fm1-fm8k-standalone-v46.zip).
+[Download the revision 47 source package](fm1-fm8k-standalone-v47.zip).
 Open the file and select **Download raw file** to save the ZIP.
 
 This ZIP contains the firmware sources and the unchanged FM1 SDK. It is
-not itself an installable firmware image; to install without building, use the
-[browser installer](https://theunlovedkid.github.io/fm1-fm8k-firmware/) described below.
+not itself an installable firmware image. The published browser installer is still
+revision 46 and does not include the revision 47 knob correction described below.
 
-### Revision 46: preset-specific arp recall, based on revision 42
+### Revision 47: exact sequencer and arpeggiator knob values
+
+Every knob value on the sequencer and ARP pages now advances by one step per
+detent, in either direction. Sequencer notes no longer skip semitones. This
+includes note, velocity, gate, swing, length, overview cutoff and level, and
+SELECT tempo on the sequencer overview. Arp mode, rate, octave, gate, swing and
+hold are also single-step. Other numerical sound, mixer, effect and global
+controls retain their faster two-step behaviour.
+
+### Revision 46 retained: preset-specific arp recall, based on revision 42
 
 Factory presets 1–64 and INIT choices 65–100 now switch the addressed part’s arp
 OFF instead of inheriting the outgoing sound’s state. This also applies to MIDI
@@ -25,18 +34,19 @@ project sectors. Older firmware cannot read these new sound saves; keep compatib
 backups before downgrading. Complete setup saves remain version 5, and old sounds
 and setups remain readable. No Flash partition or SDK changes.
 
-### Revision 45 retained: faster numerical knobs
+### Revision 45 retained outside ARP and sequencer: faster numerical knobs
 
-Numerical K1–K4 edits and SELECT tempo now advance by two units per detent
-in both directions, with existing limits. Presets, tracks, pages, memory slots,
+Outside the ARP and sequencer pages, numerical K1–K4 edits and SELECT tempo
+advance by two units per detent in both directions, with existing limits. Presets, tracks, pages, memory slots,
 MIDI channels and named choices remain single-step so every option is accessible.
-Arp rate/octave/gate choices, sequence length, CLICK and COUNT IN keep their steps.
+Every ARP and sequencer value is single-step as described above.
 
 This uses revision 42, not revision 43 or 44. The rejected 1/6 and 1/64 arp
 rates and Feedback oscillator are **not included**. Original revision 42 and
-later historical packages remain available. The revision-45 knob behaviour is retained; the new individual-sound metadata is described above.
+later historical packages remain available. Revision 46 preset arp recall and
+individual-sound metadata are retained.
 
-**Backup safety:** revision 46 keeps the revision-42 setup format and cannot load
+**Backup safety:** revision 47 keeps the revision-42 setup format and cannot load
 version-6 or version-7 records from revisions 43/44. Keep those backups and use
 compatible revision-42 backups. Installation does not convert those records.
 
@@ -69,11 +79,11 @@ controls, operation and installation details.
 The source kit can produce a single web page containing the FM-8K firmware, the
 original M-VAVE V15 recovery firmware and a sound preview. Opened in Chrome or
 Edge on a computer, it installs through the browser's MIDI connection to the FM1, with no other software. It is made on
-Windows after the firmware compiles, from a fresh extraction of revision 46:
+Windows after the firmware compiles, from a fresh extraction of revision 47:
 
 ```powershell
 $env:FM1_PI32_TOOLCHAIN = 'C:\JL\pi32'
-$env:FM1_SOURCE_URL = 'https://github.com/TheUnlovedKid/fm1-fm8k-firmware/raw/v46/fm1-fm8k-standalone-v46.zip'
+$env:FM1_SOURCE_URL = 'https://github.com/TheUnlovedKid/fm1-fm8k-firmware/raw/v47/fm1-fm8k-standalone-v47.zip'
 .\build.bat --package
 ```
 
@@ -81,7 +91,7 @@ The first run downloads the WASI SDK 27 compiler (about 518 MB) for the sound
 preview. When every firmware-size, SRAM, Bluetooth and USB check passes, the
 installer is `build\official-web\FM1-Official-Open-Source.html`, with its
 checksum in `SHA256SUMS.txt` beside it. The page labels the firmware with the
-kit's internal version, V14; that is revision 46.
+kit's internal version, V14; that is revision 47 after this build.
 
 ### Open the installer
 
@@ -89,11 +99,13 @@ kit's internal version, V14; that is revision 46.
 in Chrome or Edge on a computer, then use **Connect device** and the
 **Device update** tab. The same page can restore the original M-VAVE V15 firmware.
 
-This installer was built on Windows from the revision 46 source and passed the
+The currently published installer was built on Windows from the revision 46 source and passed the
 build's firmware-size and safety checks. **It has not yet been confirmed on an
 FM1.** Back up projects, samples and DX7 banks first, and install at your own risk.
 The page is the standard FM1 workbench, so its preview and labels describe the
-original FM1 rather than FM-8K, and it shows the firmware as V14.
+original FM1 rather than FM-8K, and it shows the firmware as V14. It does not
+contain the revision 47 sequencer/ARP knob correction; build a new installer
+from revision 47 above for that change.
 
 Installer SHA-256 ([docs/SHA256SUMS.txt](docs/SHA256SUMS.txt)):
 
@@ -106,23 +118,23 @@ Firmware inside it: 471,604 bytes, SHA-256
 
 ## Verification and remaining checks
 
-All **9,555 host checks passed**, including all 100 presets on both parts,
-MIDI preset changes, enabled/disabled saved sounds, power-cycle recall, source
-arp recall from setups, legacy sound loading and corrupt-data rejection.
-The existing two-step numerical knob checks and sound, stereo, effect,
-lighting, interrupted-save and runtime-retention checks also passed.
-The 66 SDK files remain unchanged, with all 65 manifest hashes verified.
-Windows fit, target timing and physical FM1 checks remain unconfirmed.
+All **9,588 host checks passed**, including one-step sequencer and ARP edits in
+both directions, general two-step numerical controls, all 100 presets on both
+parts, MIDI preset changes, enabled/disabled saved sounds, power-cycle recall,
+source arp recall from setups, legacy sound loading and corrupt-data rejection.
+Sound, stereo, effect, lighting, interrupted-save and runtime-retention checks
+also passed. The 66 SDK files remain unchanged, with all 65 manifest hashes
+verified. Windows fit, target timing and physical FM1 checks remain unconfirmed.
 Green PLAY/red STOP still requires verified second-colour wiring.
 
 ## Package integrity
 
-File: `fm1-fm8k-standalone-v46.zip`
+File: `fm1-fm8k-standalone-v47.zip`
 
 SHA-256:
 
 ```text
-10f42a1786a2b1de17fd8c30378630d9ee2b5dcebacd79eb7199ad337931eae6
+41ce688d08038ce745725773ae4fd852a20e53bb04b947d4d8cd7b88281736d1
 ```
 
 ## Licensing and credits
