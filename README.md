@@ -2,16 +2,40 @@
 
 Created by Marc Nelson.
 
-## Current package: revision 48
+## Current package: revision 49
 
-[Download the revision 48 source package](fm1-fm8k-standalone-v48.zip).
+[Download the revision 49 source package](fm1-fm8k-standalone-v49.zip).
 Open the file and select **Download raw file** to save the ZIP.
 
 This ZIP contains the firmware sources and the unchanged FM1 SDK. It is
 not itself an installable firmware image. The published browser installer is still
-revision 46 and does not include the revision 47 and 48 changes described below.
+revision 46 and does not include the revision 47, 48 and 49 changes described below.
 
-### Revision 48: sequences saved with sounds
+### Revision 49: 8, 16, 32, 64 and 128 sequence steps
+
+The LENGTH knobs on SEQUENCER TRACKS and SEQUENCE SETUP now choose **8, 16,
+32, 64 or 128** steps, one choice per detent in either direction. New sequences
+still start at 64. Playback, step editing, live recording, copy/paste, clear,
+repeat and undo support all 128 steps. Shortening keeps hidden steps; a running
+length change takes effect at that track's next loop start.
+
+SAVE SOUND stores all 128 steps and the requested length; LOAD SOUND recalls
+them onto its target part. SAVE SETUP stores both parts. Version-10 lossless
+payloads stay inside the original 4064-byte project bodies, the same project
+sectors and the existing staging protocol. There are no SDK or Flash partition
+changes. A setup too complex to fit is rejected without replacing the old save.
+
+Older setups and sounds remain readable. Revision-48 sounds retain their 64
+stored cells and original length, including 48-step loops; their new upper half
+starts empty. Earlier sounds without sequences still keep the target's sequence.
+48 is no longer offered by either length knob, but old 48-step loops remain
+playable until you choose a new length. Older firmware cannot read newly saved
+version-10 sounds or setups: back up before flashing or downgrading.
+
+The Windows build, firmware size/SRAM checks, physical FM1 test and replacement
+browser installer remain required. The published installer is still revision 46.
+
+### Revision 48: sequences saved with sounds (historical)
 
 SAVE SOUND now stores the selected track's sequence with the sound: all 64 steps
 (note, velocity, gate, tie and chord choices) and the sequence length. LOAD SOUND
@@ -46,7 +70,7 @@ arp enable and settings. LOAD SOUND restores them, including explicit OFF;
 a sound loaded from a setup uses the source part’s saved arp state. Older
 individual sounds without arp metadata default to OFF.
 
-Revision 46 and 47 sound saves (version 8) remain readable in revision 48.
+Revision 46 and 47 sound saves (version 8) remain readable in revision 49.
 
 ### Revision 45 retained outside ARP and sequencer: faster numerical knobs
 
@@ -60,7 +84,7 @@ rates and Feedback oscillator are **not included**. Original revision 42 and
 later historical packages remain available. Revision 46 preset arp recall and
 individual-sound metadata are retained.
 
-**Backup safety:** revision 48 keeps the revision-42 setup format and cannot load
+**Backup safety:** revision 49 reads revision-42-compatible records and cannot load
 version-6 or version-7 records from revisions 43/44. Keep those backups and use
 compatible revision-42 backups. Installation does not convert those records.
 
@@ -93,11 +117,11 @@ controls, operation and installation details.
 The source kit can produce a single web page containing the FM-8K firmware, the
 original M-VAVE V15 recovery firmware and a sound preview. Opened in Chrome or
 Edge on a computer, it installs through the browser's MIDI connection to the FM1, with no other software. It is made on
-Windows after the firmware compiles, from a fresh extraction of revision 48:
+Windows after the firmware compiles, from a fresh extraction of revision 49:
 
 ```powershell
 $env:FM1_PI32_TOOLCHAIN = 'C:\JL\pi32'
-$env:FM1_SOURCE_URL = 'https://github.com/TheUnlovedKid/fm1-fm8k-firmware/raw/v48/fm1-fm8k-standalone-v48.zip'
+$env:FM1_SOURCE_URL = 'https://github.com/TheUnlovedKid/fm1-fm8k-firmware/raw/v49/fm1-fm8k-standalone-v49.zip'
 .\build.bat --package
 ```
 
@@ -105,7 +129,7 @@ The first run downloads the WASI SDK 27 compiler (about 518 MB) for the sound
 preview. When every firmware-size, SRAM, Bluetooth and USB check passes, the
 installer is `build\official-web\FM1-Official-Open-Source.html`, with its
 checksum in `SHA256SUMS.txt` beside it. The page labels the firmware with the
-kit's internal version, V14; that is revision 48 after this build.
+kit's internal version, V14; that is revision 49 after this build.
 
 ### Open the installer
 
@@ -118,8 +142,8 @@ build's firmware-size and safety checks. **It has not yet been confirmed on an
 FM1.** Back up projects, samples and DX7 banks first, and install at your own risk.
 The page is the standard FM1 workbench, so its preview and labels describe the
 original FM1 rather than FM-8K, and it shows the firmware as V14. It does not
-contain the revision 47 sequencer/ARP knob correction or revision 48 sequences
-in sounds; build a new installer from revision 48 above for those changes.
+contain the revision 47 sequencer/ARP knob correction, revision 48 sequences
+in sounds or revision 49 extended lengths; build a new installer from revision 49 above for those changes.
 
 Installer SHA-256 ([docs/SHA256SUMS.txt](docs/SHA256SUMS.txt)):
 
@@ -132,7 +156,7 @@ Firmware inside it: 471,604 bytes, SHA-256
 
 ## Verification and remaining checks
 
-All **9,784 host checks passed**, including sequences saved with sounds (recall
+All **9,896 host checks passed**, also with AddressSanitizer and UndefinedBehaviorSanitizer, including every length choice in both directions, 128-step playback and loop wrap, hidden-step preservation, extended copy/paste/clear, new sound/setup length recall and legacy 48-step sound loading. These include sequences saved with sounds (recall
 after a power cycle, length, empty sequences, loading during playback, loading
 from setups, older sounds and corrupt-data rejection), one-step sequencer and ARP edits in
 both directions, general two-step numerical controls, all 100 presets on both
@@ -145,12 +169,12 @@ Green PLAY/red STOP still requires verified second-colour wiring.
 
 ## Package integrity
 
-File: `fm1-fm8k-standalone-v48.zip`
+File: `fm1-fm8k-standalone-v49.zip`
 
 SHA-256:
 
 ```text
-fc3fce3b352a2f9f559c7db2fc0eaad1500efbd33b75a8d9251379f582e51fd2
+fe8c9644c47a92ea4762fac1fb169950378d19439416a3c444910845fdf2f765
 ```
 
 ## Licensing and credits
