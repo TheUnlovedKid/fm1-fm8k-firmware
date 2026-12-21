@@ -2,16 +2,33 @@
 
 Created by Marc Nelson.
 
-## Current package: revision 47
+## Current package: revision 48
 
-[Download the revision 47 source package](fm1-fm8k-standalone-v47.zip).
+[Download the revision 48 source package](fm1-fm8k-standalone-v48.zip).
 Open the file and select **Download raw file** to save the ZIP.
 
 This ZIP contains the firmware sources and the unchanged FM1 SDK. It is
 not itself an installable firmware image. The published browser installer is still
-revision 46 and does not include the revision 47 knob correction described below.
+revision 46 and does not include the revision 47 and 48 changes described below.
 
-### Revision 47: exact sequencer and arpeggiator knob values
+### Revision 48: sequences saved with sounds
+
+SAVE SOUND now stores the selected track's sequence with the sound: all 64 steps
+(note, velocity, gate, tie and chord choices) and the sequence length. LOAD SOUND
+recalls that sequence onto the target track only, replacing the steps already
+there, so a sound saved with an empty sequence clears the target track's steps.
+A sound loaded from a complete setup brings the source part's sequence too. The
+other track, tempo, sequencer swing, mixer, shared effects and global choices
+are untouched. Sounds saved by earlier revisions contain no sequence and leave
+the target track's current sequence in place.
+
+New individual sound saves use version 9 in the existing fixed-size header and
+project sectors. Revisions 46–47 and older cannot read these new sound saves;
+keep compatible backups before downgrading. Complete setup saves remain
+version 5, and old sounds and setups remain readable. No Flash partition or SDK
+changes.
+
+### Revision 47 retained: exact sequencer and arpeggiator knob values
 
 Every knob value on the sequencer and ARP pages now advances by one step per
 detent, in either direction. Sequencer notes no longer skip semitones. This
@@ -29,10 +46,7 @@ arp enable and settings. LOAD SOUND restores them, including explicit OFF;
 a sound loaded from a setup uses the source part’s saved arp state. Older
 individual sounds without arp metadata default to OFF.
 
-New individual sound saves use version 8 in the existing fixed-size header and
-project sectors. Older firmware cannot read these new sound saves; keep compatible
-backups before downgrading. Complete setup saves remain version 5, and old sounds
-and setups remain readable. No Flash partition or SDK changes.
+Revision 46 and 47 sound saves (version 8) remain readable in revision 48.
 
 ### Revision 45 retained outside ARP and sequencer: faster numerical knobs
 
@@ -46,7 +60,7 @@ rates and Feedback oscillator are **not included**. Original revision 42 and
 later historical packages remain available. Revision 46 preset arp recall and
 individual-sound metadata are retained.
 
-**Backup safety:** revision 47 keeps the revision-42 setup format and cannot load
+**Backup safety:** revision 48 keeps the revision-42 setup format and cannot load
 version-6 or version-7 records from revisions 43/44. Keep those backups and use
 compatible revision-42 backups. Installation does not convert those records.
 
@@ -79,11 +93,11 @@ controls, operation and installation details.
 The source kit can produce a single web page containing the FM-8K firmware, the
 original M-VAVE V15 recovery firmware and a sound preview. Opened in Chrome or
 Edge on a computer, it installs through the browser's MIDI connection to the FM1, with no other software. It is made on
-Windows after the firmware compiles, from a fresh extraction of revision 47:
+Windows after the firmware compiles, from a fresh extraction of revision 48:
 
 ```powershell
 $env:FM1_PI32_TOOLCHAIN = 'C:\JL\pi32'
-$env:FM1_SOURCE_URL = 'https://github.com/TheUnlovedKid/fm1-fm8k-firmware/raw/v47/fm1-fm8k-standalone-v47.zip'
+$env:FM1_SOURCE_URL = 'https://github.com/TheUnlovedKid/fm1-fm8k-firmware/raw/v48/fm1-fm8k-standalone-v48.zip'
 .\build.bat --package
 ```
 
@@ -91,7 +105,7 @@ The first run downloads the WASI SDK 27 compiler (about 518 MB) for the sound
 preview. When every firmware-size, SRAM, Bluetooth and USB check passes, the
 installer is `build\official-web\FM1-Official-Open-Source.html`, with its
 checksum in `SHA256SUMS.txt` beside it. The page labels the firmware with the
-kit's internal version, V14; that is revision 47 after this build.
+kit's internal version, V14; that is revision 48 after this build.
 
 ### Open the installer
 
@@ -104,8 +118,8 @@ build's firmware-size and safety checks. **It has not yet been confirmed on an
 FM1.** Back up projects, samples and DX7 banks first, and install at your own risk.
 The page is the standard FM1 workbench, so its preview and labels describe the
 original FM1 rather than FM-8K, and it shows the firmware as V14. It does not
-contain the revision 47 sequencer/ARP knob correction; build a new installer
-from revision 47 above for that change.
+contain the revision 47 sequencer/ARP knob correction or revision 48 sequences
+in sounds; build a new installer from revision 48 above for those changes.
 
 Installer SHA-256 ([docs/SHA256SUMS.txt](docs/SHA256SUMS.txt)):
 
@@ -118,7 +132,9 @@ Firmware inside it: 471,604 bytes, SHA-256
 
 ## Verification and remaining checks
 
-All **9,588 host checks passed**, including one-step sequencer and ARP edits in
+All **9,784 host checks passed**, including sequences saved with sounds (recall
+after a power cycle, length, empty sequences, loading during playback, loading
+from setups, older sounds and corrupt-data rejection), one-step sequencer and ARP edits in
 both directions, general two-step numerical controls, all 100 presets on both
 parts, MIDI preset changes, enabled/disabled saved sounds, power-cycle recall,
 source arp recall from setups, legacy sound loading and corrupt-data rejection.
@@ -129,12 +145,12 @@ Green PLAY/red STOP still requires verified second-colour wiring.
 
 ## Package integrity
 
-File: `fm1-fm8k-standalone-v47.zip`
+File: `fm1-fm8k-standalone-v48.zip`
 
 SHA-256:
 
 ```text
-41ce688d08038ce745725773ae4fd852a20e53bb04b947d4d8cd7b88281736d1
+fc3fce3b352a2f9f559c7db2fc0eaad1500efbd33b75a8d9251379f582e51fd2
 ```
 
 ## Licensing and credits
