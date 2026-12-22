@@ -2,18 +2,36 @@
 
 Created by Marc Nelson.
 
-## Current package: revision 50
+## Current package: revision 51
 
-[Download the revision 50 source package](fm1-fm8k-standalone-v50.zip).
+[Download the revision 51 source package](fm1-fm8k-standalone-v51.zip).
 Open the file and select **Download raw file** to save the ZIP.
 
 This ZIP contains the firmware sources and the unchanged FM1 SDK. It is
 not itself an installable firmware image. The published browser installer is still
-revision 46 and does not include the revision 47, 48 and 50 changes described below.
+revision 46 and does not include the revision 47, 48, 50 and 51 changes described below.
 
-**Revision 49 is withdrawn: it does not build.** Use revision 50 instead.
+**Revision 49 is withdrawn: it does not build.** Use revision 51 instead.
 
-### Revision 50: 8, 16, 32 and 64 sequence steps
+### Revision 51: JP-8000 title screen
+
+Revision 51 is revision 50 with a new switch-on title screen; nothing else
+changes. Green **FM-8K** and the white "Super Saw Synth" line sit at the top
+between thin panel lines. Seven saw waves cross the middle of the screen and
+drift apart at different speeds, six in panel blue and the centre one in
+orange. Below them a ribbon-controller strip carries a white marker that
+glides left to right as start-up proceeds, followed by "90's Virtual Analog
+Synth" and "created by Marc Nelson". The stars, purple grid and loading bar of
+the earlier screen are gone.
+
+The title still lasts 2.3 seconds and any key, button or knob dismisses it at
+once. Sounds, setups, the sequencer and the save formats are those of
+revision 50. All 10,104 host checks passed, also with AddressSanitizer and
+UndefinedBehaviorSanitizer, and the title was rendered in the simulator and
+inspected. SHA-256:
+`9b888ae44c9e6e1c1ce575099fb0759df3006e91731040fcb0f2dd50ba36c1db`.
+
+### Revision 50 retained: 8, 16, 32 and 64 sequence steps
 
 The LENGTH knobs on SEQUENCER TRACKS and SEQUENCE SETUP choose **8, 16, 32 or
 64** steps, one choice per detent in either direction. 128 steps is not
@@ -34,8 +52,7 @@ no SDK or Flash layout changes.
 The test suite now first checks that every function the firmware calls exists
 in the device libraries and that the simulator sources are unmodified. All
 10,104 host checks passed, also with AddressSanitizer and
-UndefinedBehaviorSanitizer. SHA-256:
-`0dd38cf6fdc2f11beea717716d0b1cd0b3963921f245882f34a020c2c8b7b044`.
+UndefinedBehaviorSanitizer.
 
 The Windows build, firmware size/SRAM checks, physical FM1 test and replacement
 browser installer remain required. The published installer is still revision 46.
@@ -75,7 +92,7 @@ arp enable and settings. LOAD SOUND restores them, including explicit OFF;
 a sound loaded from a setup uses the source part’s saved arp state. Older
 individual sounds without arp metadata default to OFF.
 
-Revision 46 and 47 sound saves (version 8) remain readable in revision 50.
+Revision 46 and 47 sound saves (version 8) remain readable in revision 51.
 
 ### Revision 45 retained outside ARP and sequencer: faster numerical knobs
 
@@ -89,7 +106,7 @@ rates and Feedback oscillator are **not included**. Original revision 42 and
 later historical packages remain available. Revision 46 preset arp recall and
 individual-sound metadata are retained.
 
-**Backup safety:** revision 50 reads revision-42-compatible records and cannot load
+**Backup safety:** revision 51 reads revision-42-compatible records and cannot load
 version-6 or version-7 records from revisions 43/44. Keep those backups and use
 compatible revision-42 backups. Installation does not convert those records.
 
@@ -101,7 +118,8 @@ compatible revision-42 backups. Installation does not convert those records.
 - Stereo voices and effects; optional reverb, phaser and flanger.
 - Four on-screen knobs in one horizontal row.
 - Separate sound and setup saving through the existing 16 MEMORY slots.
-- Animated startup description: **90's Virtual Analog Synth**.
+- Animated JP-8000-style title screen with seven drifting saw waves and the
+  description **90's Virtual Analog Synth**.
 
 ## Windows build
 
@@ -122,11 +140,11 @@ controls, operation and installation details.
 The source kit can produce a single web page containing the FM-8K firmware, the
 original M-VAVE V15 recovery firmware and a sound preview. Opened in Chrome or
 Edge on a computer, it installs through the browser's MIDI connection to the FM1, with no other software. It is made on
-Windows after the firmware compiles, from a fresh extraction of revision 50:
+Windows after the firmware compiles, from a fresh extraction of revision 51:
 
 ```powershell
 $env:FM1_PI32_TOOLCHAIN = 'C:\JL\pi32'
-$env:FM1_SOURCE_URL = 'https://github.com/TheUnlovedKid/fm1-fm8k-firmware/raw/v50/fm1-fm8k-standalone-v50.zip'
+$env:FM1_SOURCE_URL = 'https://github.com/TheUnlovedKid/fm1-fm8k-firmware/raw/v51/fm1-fm8k-standalone-v51.zip'
 .\build.bat --package
 ```
 
@@ -134,7 +152,7 @@ The first run downloads the WASI SDK 27 compiler (about 518 MB) for the sound
 preview. When every firmware-size, SRAM, Bluetooth and USB check passes, the
 installer is `build\official-web\FM1-Official-Open-Source.html`, with its
 checksum in `SHA256SUMS.txt` beside it. The page labels the firmware with the
-kit's internal version, V14; that is revision 50 after this build.
+kit's internal version, V14; that is revision 51 after this build.
 
 ### Open the installer
 
@@ -148,7 +166,7 @@ FM1.** Back up projects, samples and DX7 banks first, and install at your own ri
 The page is the standard FM1 workbench, so its preview and labels describe the
 original FM1 rather than FM-8K, and it shows the firmware as V14. It does not
 contain the revision 47 sequencer/ARP knob correction, revision 48 sequences
-in sounds or revision 50 8-step lengths; build a new installer from revision 50 above for those changes.
+in sounds, revision 50 8-step lengths or the revision 51 title screen; build a new installer from revision 51 above for those changes.
 
 Installer SHA-256 ([docs/SHA256SUMS.txt](docs/SHA256SUMS.txt)):
 
@@ -174,12 +192,12 @@ Green PLAY/red STOP still requires verified second-colour wiring.
 
 ## Package integrity
 
-File: `fm1-fm8k-standalone-v50.zip`
+File: `fm1-fm8k-standalone-v51.zip`
 
 SHA-256:
 
 ```text
-0dd38cf6fdc2f11beea717716d0b1cd0b3963921f245882f34a020c2c8b7b044
+9b888ae44c9e6e1c1ce575099fb0759df3006e91731040fcb0f2dd50ba36c1db
 ```
 
 ## Licensing and credits
