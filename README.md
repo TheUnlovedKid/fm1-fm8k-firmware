@@ -2,16 +2,35 @@
 
 Created by Marc Nelson.
 
-## Current package: revision 54
+## Current package: revision 55
 
-[Download the revision 54 source package](fm1-fm8k-standalone-v54.zip).
+[Download the revision 55 source package](fm1-fm8k-standalone-v55.zip).
 Open the file and select **Download raw file** to save the ZIP.
 
 This ZIP contains the firmware sources and the unchanged FM1 SDK. It is
 not itself an installable firmware image. The published browser installer is still
-revision 46 and does not include the revision 47–54 changes described below.
+revision 46 and does not include the revision 47–55 changes described below.
 
-**Revision 49 is withdrawn: it does not build.** Use revision 54 instead.
+**Revision 49 is withdrawn: it does not build.** Use revision 55 instead.
+
+### Revision 55: Bass/Treble tone and Triangle Mod
+
+FX now includes a shared stereo TONE page: K1 BASS and K2 TREBLE each cover
+-12 to +12, with 0 as an exact bypass. Complete setups remember both controls;
+LOAD SOUND leaves them alone. OSCILLATOR 1 also adds TRIMOD, whose OFFSET
+control shifts the triangle peak to add harmonics. Offset 64 is the ordinary
+triangle. Existing factory presets, INIT patches and waveform numbers are
+unchanged.
+
+Non-centred tone uses CRC-protected setup version 14; older setups load with
+both controls centred. The 208-byte header, four-slot state ABI, Flash layout,
+SDK and simulator remain unchanged. Keep older backups for rollback.
+
+All 24,029 host checks passed normally and with memory/arithmetic sanitizers,
+and all 228 required device-library references resolve. The TONE and TRIMOD
+screens were rendered from the firmware and inspected. Windows packaging,
+Flash/SRAM fit and physical FM1 checks remain required. Browser emulator is
+still revision 42; installer is 46.
 
 ### Revision 54: independent A/B octave settings in Dual mode
 
@@ -58,7 +77,7 @@ The published browser emulator stays revision 42 and the installer revision 46.
 ### Revision 52 retained: unique Firmware Hub identity
 
 The firmware identifies itself as **FM-1_8080051**, not M-VAVE’s generic number.
-This identity is retained in revision 54. A Windows-built .fwsc, physical FM1
+This identity is retained in revision 55. A Windows-built .fwsc, physical FM1
 testing and Firmware Hub verification are still needed before a Hub listing.
 
 ### Revision 51: JP-8000 title screen
@@ -188,11 +207,11 @@ controls, operation and installation details.
 The source kit can produce a single web page containing the FM-8K firmware, the
 original M-VAVE V15 recovery firmware and a sound preview. Opened in Chrome or
 Edge on a computer, it installs through the browser's MIDI connection to the FM1, with no other software. It is made on
-Windows after the firmware compiles, from a fresh extraction of revision 54:
+Windows after the firmware compiles, from a fresh extraction of revision 55:
 
 ```powershell
 $env:FM1_PI32_TOOLCHAIN = 'C:\JL\pi32'
-$env:FM1_SOURCE_URL = 'https://github.com/TheUnlovedKid/fm1-fm8k-firmware/raw/v54/fm1-fm8k-standalone-v54.zip'
+$env:FM1_SOURCE_URL = 'https://github.com/TheUnlovedKid/fm1-fm8k-firmware/raw/v55/fm1-fm8k-standalone-v55.zip'
 .\build.bat --package
 ```
 
@@ -200,7 +219,7 @@ The first run downloads the WASI SDK 27 compiler (about 518 MB) for the sound
 preview. When every firmware-size, SRAM, Bluetooth and USB check passes, the
 installer is `build\official-web\FM1-Official-Open-Source.html`, with its
 checksum in `SHA256SUMS.txt` beside it. The page labels the firmware with the
-kit's internal version, V14; that is revision 54 after this build.
+kit's internal version, V14; that is revision 55 after this build.
 
 ### Open the installer
 
@@ -214,7 +233,7 @@ FM1.** Back up projects, samples and DX7 banks first, and install at your own ri
 The page is the standard FM1 workbench, so its preview and labels describe the
 original FM1 rather than FM-8K, and it shows the firmware as V14. It does not
 contain the revision 47 sequencer/ARP knob correction, revision 48 sequences
-in sounds, revision 50 8-step lengths or the revision 51 title screen; build a new installer from revision 54 above for those changes.
+in sounds, revision 50 8-step lengths or the revision 51 title screen; build a new installer from revision 55 above for those changes.
 
 Installer SHA-256 ([docs/SHA256SUMS.txt](docs/SHA256SUMS.txt)):
 
@@ -227,7 +246,7 @@ Firmware inside it: 471,604 bytes, SHA-256
 
 ## Verification and remaining checks
 
-All **10,104 host checks passed**, also with AddressSanitizer and UndefinedBehaviorSanitizer, after a check that all 212 functions the firmware needs exist in the device libraries. They include every length choice in both directions, 8-step playback and loop wrap, covered-step preservation, sound/setup length recall after a power cycle and legacy 48-step sound loading. These include sequences saved with sounds (recall
+All **24,029 host checks passed**, also with AddressSanitizer and UndefinedBehaviorSanitizer, after a check that all 228 functions the firmware needs exist in the device libraries. Revision 55 adds tone response, TRIMOD pitch/spectrum and version-14 setup recall coverage. They include every length choice in both directions, 8-step playback and loop wrap, covered-step preservation, sound/setup length recall after a power cycle and legacy 48-step sound loading. These include sequences saved with sounds (recall
 after a power cycle, length, empty sequences, loading during playback, loading
 from setups, older sounds and corrupt-data rejection), one-step sequencer and ARP edits in
 both directions, general two-step numerical controls, all 100 presets on both
@@ -240,12 +259,12 @@ Green PLAY/red STOP still requires verified second-colour wiring.
 
 ## Package integrity
 
-File: `fm1-fm8k-standalone-v54.zip`
+File: `fm1-fm8k-standalone-v55.zip`
 
 SHA-256:
 
 ```text
-92b8271bc99aaf4cd6bf291aeb2522d84144f7183a455f931e97a581b014c9f2
+8944d0661e8b41ebc2d1292dd39b0e4dac5455183364e6803afb58b60ea9864f
 ```
 
 ## Licensing and credits
