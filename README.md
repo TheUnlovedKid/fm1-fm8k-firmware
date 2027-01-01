@@ -2,16 +2,42 @@
 
 Created by Marc Nelson.
 
-## Current package: revision 51
+## Current package: revision 53
 
-[Download the revision 51 source package](fm1-fm8k-standalone-v51.zip).
+[Download the revision 53 source package](fm1-fm8k-standalone-v53.zip).
 Open the file and select **Download raw file** to save the ZIP.
 
 This ZIP contains the firmware sources and the unchanged FM1 SDK. It is
 not itself an installable firmware image. The published browser installer is still
-revision 46 and does not include the revision 47, 48, 50 and 51 changes described below.
+revision 46 and does not include the revision 47–53 changes described below.
 
-**Revision 49 is withdrawn: it does not build.** Use revision 51 instead.
+**Revision 49 is withdrawn: it does not build.** Use revision 53 instead.
+
+### Revision 53: Single / Dual / Split performances
+
+GLO now cycles GLOBAL → OUTPUT → KEY / SCALE → MIDI CHANNELS → KEYBOARD MODE.
+K1 chooses SINGLE, DUAL or SPLIT; K2 chooses the split point in semitone steps.
+SINGLE plays the selected part, DUAL layers A and B, and SPLIT plays Lower B
+below the split point and Upper A at or above it. Default split is C4 (MIDI 60).
+Part editing, mixer levels/pan and the two independent sequences remain intact.
+SAVE SETUP stores the keyboard mode and split; LOAD SOUND stays part-local.
+Changing mode/split releases held panel keys and clears latched arps without
+changing their settings. Release and repress held keys to play the new mode.
+Channel 16 follows key mode unless assigned as a dedicated A/B input; dedicated
+inputs keep their existing behavior. Keep A/B input channels different for
+split arp/recording. Both layers share the existing six-voice adaptive budget.
+
+New performances use CRC-protected version 12 in the existing 208-byte header;
+old setups default to SINGLE/C4. Keep older backups before downgrading: earlier
+firmware cannot read version 12. Flash sectors, SDK and simulator are unchanged.
+All 10,978 host checks passed; Windows packaging and physical FM1 checks remain.
+The published browser emulator stays revision 42 and the installer revision 46.
+
+### Revision 52 retained: unique Firmware Hub identity
+
+The firmware identifies itself as **FM-1_8080051**, not M-VAVE’s generic number.
+This identity is retained in revision 53. A Windows-built .fwsc, physical FM1
+testing and Firmware Hub verification are still needed before a Hub listing.
 
 ### Revision 51: JP-8000 title screen
 
@@ -140,11 +166,11 @@ controls, operation and installation details.
 The source kit can produce a single web page containing the FM-8K firmware, the
 original M-VAVE V15 recovery firmware and a sound preview. Opened in Chrome or
 Edge on a computer, it installs through the browser's MIDI connection to the FM1, with no other software. It is made on
-Windows after the firmware compiles, from a fresh extraction of revision 51:
+Windows after the firmware compiles, from a fresh extraction of revision 53:
 
 ```powershell
 $env:FM1_PI32_TOOLCHAIN = 'C:\JL\pi32'
-$env:FM1_SOURCE_URL = 'https://github.com/TheUnlovedKid/fm1-fm8k-firmware/raw/v51/fm1-fm8k-standalone-v51.zip'
+$env:FM1_SOURCE_URL = 'https://github.com/TheUnlovedKid/fm1-fm8k-firmware/raw/v53/fm1-fm8k-standalone-v53.zip'
 .\build.bat --package
 ```
 
@@ -152,7 +178,7 @@ The first run downloads the WASI SDK 27 compiler (about 518 MB) for the sound
 preview. When every firmware-size, SRAM, Bluetooth and USB check passes, the
 installer is `build\official-web\FM1-Official-Open-Source.html`, with its
 checksum in `SHA256SUMS.txt` beside it. The page labels the firmware with the
-kit's internal version, V14; that is revision 51 after this build.
+kit's internal version, V14; that is revision 53 after this build.
 
 ### Open the installer
 
@@ -166,7 +192,7 @@ FM1.** Back up projects, samples and DX7 banks first, and install at your own ri
 The page is the standard FM1 workbench, so its preview and labels describe the
 original FM1 rather than FM-8K, and it shows the firmware as V14. It does not
 contain the revision 47 sequencer/ARP knob correction, revision 48 sequences
-in sounds, revision 50 8-step lengths or the revision 51 title screen; build a new installer from revision 51 above for those changes.
+in sounds, revision 50 8-step lengths or the revision 51 title screen; build a new installer from revision 53 above for those changes.
 
 Installer SHA-256 ([docs/SHA256SUMS.txt](docs/SHA256SUMS.txt)):
 
@@ -192,12 +218,12 @@ Green PLAY/red STOP still requires verified second-colour wiring.
 
 ## Package integrity
 
-File: `fm1-fm8k-standalone-v51.zip`
+File: `fm1-fm8k-standalone-v53.zip`
 
 SHA-256:
 
 ```text
-9b888ae44c9e6e1c1ce575099fb0759df3006e91731040fcb0f2dd50ba36c1db
+29605a744953b9e01b2411c4f8e6d99fd63b790d9d1eebbd93bdcb0ec6cd9d89
 ```
 
 ## Licensing and credits
