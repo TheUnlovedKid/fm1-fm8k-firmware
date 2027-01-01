@@ -2,16 +2,30 @@
 
 Created by Marc Nelson.
 
-## Current package: revision 55
+## Current package: revision 56
 
-[Download the revision 55 source package](fm1-fm8k-standalone-v55.zip).
+[Download the revision 56 source package](fm1-fm8k-standalone-v56.zip).
 Open the file and select **Download raw file** to save the ZIP.
 
 This ZIP contains the firmware sources and the unchanged FM1 SDK. It is
 not itself an installable firmware image. The published browser installer is still
-revision 46 and does not include the revision 47–55 changes described below.
+revision 46 and does not include the revision 47–56 changes described below.
 
-**Revision 49 is withdrawn: it does not build.** Use revision 55 instead.
+**Revision 49 is withdrawn: it does not build.** Use revision 56 instead.
+
+### Revision 56: physical keyboard and split-point correction
+
+Panel keys and playback lights now use the FM-1 SDK's F3–G5 range (MIDI
+53–79), replacing the assumed C3 starting note. At the C4 split, B3 plays
+Lower B and C4 is the first Upper A key. This intentionally raises physical
+keyboard pitches by five semitones to match their positions.
+
+All 24,035 host checks passed; 228 required APP references resolve against the sealed device libraries.
+
+Dedicated MIDI input, stored sequences, setup split values and storage formats
+are unchanged. Shared octave buttons and independent Dual A/B octave offsets
+are retained. Windows packaging, Flash/SRAM fit and physical FM1 checks remain
+required; the browser emulator is still revision 42 and installer revision 46.
 
 ### Revision 55: Bass/Treble tone and Triangle Mod
 
