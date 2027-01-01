@@ -2,16 +2,38 @@
 
 Created by Marc Nelson.
 
-## Current package: revision 56
+## Current package: revision 57
 
-[Download the revision 56 source package](fm1-fm8k-standalone-v56.zip).
+[Download the revision 57 source package](fm1-fm8k-standalone-v57.zip).
 Open the file and select **Download raw file** to save the ZIP.
 
 This ZIP contains the firmware sources and the unchanged FM1 SDK. It is
 not itself an installable firmware image. The published browser installer is still
-revision 46 and does not include the revision 47–56 changes described below.
+revision 46 and does not include the revision 47–57 changes described below.
 
-**Revision 49 is withdrawn: it does not build.** Use revision 56 instead.
+**Revision 49 is withdrawn: it does not build.** Use revision 57 instead.
+
+### Revision 57: oscillator cross modulation
+
+EDIT → OSCILLATOR 2, K4: OFF → SYNC → RING → XMOD 0, then cross depth up to
+127 in two-unit steps. OSC 2 drives OSC 1 at audio rate, including all seven
+Super Saw waves and Triangle Mod. BALANCE can keep OSC 2 inaudible while it
+still changes the timbre. Change OSC 2 waveform, range and fine tune to shape
+it. Noise has no periodic phase and is not reshaped. XMOD, SYNC and RING are
+exclusive modes.
+
+This is an integer phase-modulation approximation, not an exact Roland
+cross-modulation emulation. XMOD 0 is bit-exact OFF. Saved sounds, complete
+setups, import and reboot retain independent A/B depths in the existing patch
+byte; patch/header sizes and Flash layout are unchanged. Existing sounds load
+here; older firmware rejects saved XMOD settings, so keep rollback backups.
+MIDI CC19 sets cross depth; CC27 retains its original OFF/SYNC/RING mapping.
+Factory presets and INIT remain unchanged.
+
+All 24,108 host checks passed; 228 APP references resolve against the sealed device libraries.
+
+Windows packaging, Flash/SRAM checks and physical FM1 tests remain required;
+browser emulator stays revision 42 and installer 46.
 
 ### Revision 56: physical keyboard and split-point correction
 
