@@ -2,16 +2,56 @@
 
 Created by Marc Nelson.
 
-## Current package: revision 57
+## Current package: revision 58
 
-[Download the revision 57 source package](fm1-fm8k-standalone-v57.zip).
+[Download the revision 58 source package](fm1-fm8k-standalone-v58.zip).
 Open the file and select **Download raw file** to save the ZIP.
 
 This ZIP contains the firmware sources and the unchanged FM1 SDK. It is
 not itself an installable firmware image. The published browser installer is still
-revision 46 and does not include the revision 47–57 changes described below.
+revision 46 and does not include the revision 47–58 changes described below.
 
-**Revision 49 is withdrawn: it does not build.** Use revision 57 instead.
+**Revision 49 is withdrawn: it does not build.** Use revision 58 instead.
+
+### Revision 58: 128 sounds and 16 INIT starting points
+
+The PRESETS encoder now selects **1–128 ready-made FM-8K sounds**, followed by
+**129–144: INIT 01–16**, one named starting point per existing MEMORY slot.
+Sounds 1–64 retain their original definitions. The 64 new sounds include
+Super Saw stacks, Triangle Mod, cross modulation, pads, leads, basses, keys,
+plucks and synthesised sound effects. These are original FM-8K patches, not
+imported Roland banks. The source package includes PRESETS.md with all sound names.
+
+All 16 INIT choices start with the same plain saw patch. Edit one, then use
+**SAVE SOUND** and explicitly choose the MEMORY slot to overwrite; selecting
+an INIT does not automatically write to its matching slot. MEMORY remains
+**16 shared sound/setup save slots**. Setup saves retain both parts' edited
+sounds and sequences; single-sound saves retain that part's sequence.
+
+Older saved sounds 1–64 keep their numbers and values. Older edited INIT
+65–100 remain edited INIT sounds, folded onto INIT 01–16 (the old 36 choices
+never had independent storage). Their parameters are preserved; nothing is
+written to Flash just by loading them. Retired parts' saved records remain
+lossless. The saved 41-byte patch and 208-byte header sizes, project sectors,
+samples, user DX7 banks, SDK and sealed simulator are unchanged.
+
+Standard MIDI Program Change still selects ready-made sounds **1–128**;
+INIT 01–16 is selected with the panel encoder or by recalling MEMORY. No MIDI
+bank-select scheme is added. The display correctly accommodates all three
+sound-number digits without changing the knob layout.
+
+The added parameter table is **2,304 bytes**, plus names and selection logic.
+All **44,277 host checks passed**, including audibility/non-clipping chords,
+both parts, dry stereo, all 16 INIT saves, save/load/import/reboot and older
+INIT compatibility. **229 APP references** resolve against the sealed device
+libraries. A second run checks the whole simulator with address/undefined
+behaviour sanitizers.
+
+**This is a source package, not an installable .fwsc.** Windows device
+packaging, Flash/SRAM fit and physical FM1 timing/listening tests remain
+required. The browser emulator remains revision 42 and the installer 46.
+Back up MEMORY before installing or rolling back: older firmware rejects
+saved new factory sounds; original sounds and INIT remain compatible.
 
 ### Revision 57: oscillator cross modulation
 
