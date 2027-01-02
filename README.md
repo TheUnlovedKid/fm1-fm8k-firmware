@@ -2,16 +2,71 @@
 
 Created by Marc Nelson.
 
-## Current package: revision 58
+## Current package: revision 59
 
-[Download the revision 58 source package](fm1-fm8k-standalone-v58.zip).
+[Download the revision 59 source package](fm1-fm8k-standalone-v59.zip).
 Open the file and select **Download raw file** to save the ZIP.
 
 This ZIP contains the firmware sources and the unchanged FM1 SDK. It is
 not itself an installable firmware image. The published browser installer is still
-revision 46 and does not include the revision 47–58 changes described below.
+revision 46 and does not include the revision 47–59 changes described below.
 
-**Revision 49 is withdrawn: it does not build.** Use revision 58 instead.
+**Revision 49 is withdrawn: it does not build.** Use revision 59 instead.
+
+### Revision 59 — independent A/B chorus and delay
+
+**CHORUS / DELAY now belongs to the selected part.** ALGORITHM chooses A or B;
+FX opens that part's chorus amount, delay time, feedback and level. Editing A
+never changes B's four controls (and vice versa), including USB/MIDI CCs.
+Both parts keep their own stereo chorus/delay processing in Single, Dual and
+Split modes; the global six-voice budget is unchanged.
+
+Factory changes on the panel or via MIDI Program Change recall all four
+chorus/delay values from the selected sound, instead of inheriting the outgoing
+FX. The original 64 preset definitions remain unchanged. The new 64 presets
+have sound-specific chorus/delay choices: restrained/dry basses, wider pads,
+and appropriate echoes on leads, plucks and effects. Some sounds deliberately
+share settings; every sound stores its own values. INIT 01–16 all start with
+chorus and delay OFF. No reverb/phaser/flanger preset programming is added.
+
+**SAVE SOUND** retains the source part's chorus/delay along with its patch,
+arp and sequence. **LOAD SOUND** recalls those effects onto the target only,
+leaving the other patch/effects and global controls untouched. **SAVE SETUP**
+retains both independent effect sets. Setup load, import and reboot restore
+both, along with keyboard mode/split, Dual octaves, shared tone and sequence
+lengths. Existing saved sounds/setups remain readable and keep their stored
+parameter values; loading an older sound now recalls its stored chorus/delay.
+Older shared-FX setups start both parts with their previously shared values,
+which can then be edited independently. Separate delay feedback processing
+can sound different from the older shared bus when both parts play together.
+
+The saved patch stays **41 bytes** and the header stays **208 bytes**. Setups
+with differing effect values use version **15**, including four bounded
+keyboard-octave/tone metadata bytes; equal-effect setups retain the existing
+compatible formats. New sound records use version **16** with the same 257-byte
+sequence payload and packed arp settings as version 9. Older firmware rejects
+these new versions: **back up your MEMORY before installing or rolling back.**
+No project-sector layout, sample/DX7 bank, SDK or sealed simulator changes.
+
+Reverb, phaser, flanger and Bass/Treble remain **shared**, applied once after
+summing the two independent chorus/delay outputs. A preset change does not
+replace those shared settings. This is not a complete JP-8000 effects replica.
+
+Both parts retain the original chorus and delay buffer lengths (maximum delay
+approximately 369 ms); no audio-time allocation or full-buffer clearing was
+added. The additional fixed effect state and mixing buffers need approximately
+**37 KiB of SRAM**. The unchanged Windows packager must still confirm Flash fit,
+internal SRAM placement and at least 48 KiB of runtime heap. Real FM1 timing,
+maximum-load listening, USB/BLE and Flash-write safety remain unverified.
+All **44,789 host checks passed** with address/undefined-behaviour sanitizers,
+including stereo audio isolation, six-voice maximum-FX stress, all 144 preset
+choices, MIDI/panel controls, saved sounds/setups, import/reboot, corrupted-record
+rejection and legacy compatibility. **229 APP link references** resolve against
+the sealed SDK libraries. A/B chorus/delay firmware displays were inspected.
+See TEST-RESULTS.md for the verification limits and fixed memory increase.
+
+**This is a source package, not an installable .fwsc.** Browser emulator and
+installer remain at their earlier revisions.
 
 ### Revision 58: 128 sounds and 16 INIT starting points
 
